@@ -1,0 +1,394 @@
+[
+  {
+    "id": "drink-2l-water",
+    "name": "Drink 2L Water",
+    "description": "Stay hydrated by drinking at least 2 liters of water.",
+    "category": "Health",
+    "icon": "💊"
+  },
+  {
+    "id": "sleep-8-hours",
+    "name": "Sleep 8 Hours",
+    "description": "Get at least 8 hours of quality sleep.",
+    "category": "Health",
+    "icon": "💊"
+  },
+  {
+    "id": "take-vitamins",
+    "name": "Take Vitamins",
+    "description": "Take your daily multivitamin/supplements.",
+    "category": "Health",
+    "icon": "💊"
+  },
+  {
+    "id": "balanced-meals",
+    "name": "Balanced Meals",
+    "description": "Eat balanced meals with proteins, carbs, and fats.",
+    "category": "Health",
+    "icon": "💊"
+  },
+  {
+    "id": "limit-sugar-intake",
+    "name": "Limit Sugar Intake",
+    "description": "Avoid sugary snacks and beverages today.",
+    "category": "Health",
+    "icon": "💊"
+  },
+  {
+    "id": "regular-check-up",
+    "name": "Regular Check-up",
+    "description": "Schedule or perform a health check or self-exam.",
+    "category": "Health",
+    "icon": "💊"
+  },
+  {
+    "id": "hydrating-snack",
+    "name": "Hydrating Snack",
+    "description": "Include fruits/veggies that increase hydration.",
+    "category": "Health",
+    "icon": "💊"
+  },
+  {
+    "id": "daily-standup",
+    "name": "Daily Standup",
+    "description": "Attend or run the daily standup meeting.",
+    "category": "Work",
+    "icon": "💼"
+  },
+  {
+    "id": "complete-assigned-tasks",
+    "name": "Complete Assigned Tasks",
+    "description": "Finish the tasks assigned for the day.",
+    "category": "Work",
+    "icon": "💼"
+  },
+  {
+    "id": "check-emails",
+    "name": "Check Emails",
+    "description": "Review and respond to important emails.",
+    "category": "Work",
+    "icon": "💼"
+  },
+  {
+    "id": "attend-meetings",
+    "name": "Attend Meetings",
+    "description": "Participate in scheduled meetings.",
+    "category": "Work",
+    "icon": "💼"
+  },
+  {
+    "id": "plan-tomorrow",
+    "name": "Plan Tomorrow",
+    "description": "Prepare tasks and priorities for the next day.",
+    "category": "Work",
+    "icon": "💼"
+  },
+  {
+    "id": "focus-block",
+    "name": "Focus Block",
+    "description": "Do an uninterrupted focus session.",
+    "category": "Work",
+    "icon": "💼"
+  },
+  {
+    "id": "update-roadmap",
+    "name": "Update Roadmap",
+    "description": "Update project roadmap or progress notes.",
+    "category": "Work",
+    "icon": "💼"
+  },
+  {
+    "id": "1-hour-reading",
+    "name": "1 Hour Reading",
+    "description": "Read technical or personal-development material for 1 hour.",
+    "category": "Learning",
+    "icon": "📘"
+  },
+  {
+    "id": "coding-practice",
+    "name": "Coding Practice",
+    "description": "Solve coding problems or work on projects.",
+    "category": "Learning",
+    "icon": "📘"
+  },
+  {
+    "id": "online-course",
+    "name": "Online Course",
+    "description": "Complete a module from an online course.",
+    "category": "Learning",
+    "icon": "📘"
+  },
+  {
+    "id": "revision-notes",
+    "name": "Revision Notes",
+    "description": "Write or review revision notes.",
+    "category": "Learning",
+    "icon": "📘"
+  },
+  {
+    "id": "flashcards-review",
+    "name": "Flashcards Review",
+    "description": "Review spaced-repetition flashcards.",
+    "category": "Learning",
+    "icon": "📘"
+  },
+  {
+    "id": "teach-someone",
+    "name": "Teach Someone",
+    "description": "Explain a concept you learned.",
+    "category": "Learning",
+    "icon": "📘"
+  },
+  {
+    "id": "read-research-paper",
+    "name": "Read Research Paper",
+    "description": "Read and summarize a research article.",
+    "category": "Learning",
+    "icon": "📘"
+  },
+  {
+    "id": "talk-to-a-friend",
+    "name": "Talk to a Friend",
+    "description": "Call or message a friend and catch up.",
+    "category": "Social",
+    "icon": "👥"
+  },
+  {
+    "id": "family-time",
+    "name": "Family Time",
+    "description": "Spend quality time with family.",
+    "category": "Social",
+    "icon": "👥"
+  },
+  {
+    "id": "networking-call",
+    "name": "Networking Call",
+    "description": "Have a professional networking conversation.",
+    "category": "Social",
+    "icon": "👥"
+  },
+  {
+    "id": "social-media-limit",
+    "name": "Social Media Limit",
+    "description": "Limit social media usage to healthy boundaries.",
+    "category": "Social",
+    "icon": "👥"
+  },
+  {
+    "id": "random-act-of-kindness",
+    "name": "Random Act of Kindness",
+    "description": "Do something kind for someone.",
+    "category": "Social",
+    "icon": "👥"
+  },
+  {
+    "id": "join-community",
+    "name": "Join Community",
+    "description": "Join an online/offline community event.",
+    "category": "Social",
+    "icon": "👥"
+  },
+  {
+    "id": "reconnect-with-old-contact",
+    "name": "Reconnect With Old Contact",
+    "description": "Reach out to someone you haven't spoken to.",
+    "category": "Social",
+    "icon": "👥"
+  },
+  {
+    "id": "drawing",
+    "name": "Drawing",
+    "description": "Spend time drawing or sketching.",
+    "category": "Creative",
+    "icon": "🎨"
+  },
+  {
+    "id": "writing-journal",
+    "name": "Writing Journal",
+    "description": "Write a journal entry.",
+    "category": "Creative",
+    "icon": "🎨"
+  },
+  {
+    "id": "photography",
+    "name": "Photography",
+    "description": "Practice photography or edit photos.",
+    "category": "Creative",
+    "icon": "🎨"
+  },
+  {
+    "id": "music-practice",
+    "name": "Music Practice",
+    "description": "Practice an instrument.",
+    "category": "Creative",
+    "icon": "🎨"
+  },
+  {
+    "id": "creative-prompt",
+    "name": "Creative Prompt",
+    "description": "Complete a short creative prompt.",
+    "category": "Creative",
+    "icon": "🎨"
+  },
+  {
+    "id": "collaboration",
+    "name": "Collaboration",
+    "description": "Work on a creative piece with someone.",
+    "category": "Creative",
+    "icon": "🎨"
+  },
+  {
+    "id": "portfolio-update",
+    "name": "Portfolio Update",
+    "description": "Update your creative portfolio.",
+    "category": "Creative",
+    "icon": "🎨"
+  },
+  {
+    "id": "track-expenses",
+    "name": "Track Expenses",
+    "description": "Log all expenses.",
+    "category": "Finance",
+    "icon": "💰"
+  },
+  {
+    "id": "no-spend-day",
+    "name": "No-Spend Day",
+    "description": "Have a day with no discretionary spending.",
+    "category": "Finance",
+    "icon": "💰"
+  },
+  {
+    "id": "savings-deposit",
+    "name": "Savings Deposit",
+    "description": "Transfer money into savings.",
+    "category": "Finance",
+    "icon": "💰"
+  },
+  {
+    "id": "portfolio-review",
+    "name": "Portfolio Review",
+    "description": "Review your investment performance.",
+    "category": "Finance",
+    "icon": "💰"
+  },
+  {
+    "id": "budget-check",
+    "name": "Budget Check",
+    "description": "Review and adjust your budget.",
+    "category": "Finance",
+    "icon": "💰"
+  },
+  {
+    "id": "bill-payment",
+    "name": "Bill Payment",
+    "description": "Pay due bills or set reminders.",
+    "category": "Finance",
+    "icon": "💰"
+  },
+  {
+    "id": "coupon-deal-hunt",
+    "name": "Coupon Deal Hunt",
+    "description": "Look for discounts or deals.",
+    "category": "Finance",
+    "icon": "💰"
+  },
+  {
+    "id": "meditation-15-min",
+    "name": "Meditation 15 Min",
+    "description": "Meditate for at least 15 minutes.",
+    "category": "Mindfulness",
+    "icon": "🧘"
+  },
+  {
+    "id": "deep-breathing",
+    "name": "Deep Breathing",
+    "description": "Practice deep breathing exercises.",
+    "category": "Mindfulness",
+    "icon": "🧘"
+  },
+  {
+    "id": "gratitude-list",
+    "name": "Gratitude List",
+    "description": "Write down things you're grateful for.",
+    "category": "Mindfulness",
+    "icon": "🧘"
+  },
+  {
+    "id": "nature-walk",
+    "name": "Nature Walk",
+    "description": "Take a mindful walk outdoors.",
+    "category": "Mindfulness",
+    "icon": "🧘"
+  },
+  {
+    "id": "digital-detox-hour",
+    "name": "Digital Detox Hour",
+    "description": "Spend one hour without screens.",
+    "category": "Mindfulness",
+    "icon": "🧘"
+  },
+  {
+    "id": "body-scan",
+    "name": "Body Scan",
+    "description": "Perform a body-scan relaxation.",
+    "category": "Mindfulness",
+    "icon": "🧘"
+  },
+  {
+    "id": "mindful-eating",
+    "name": "Mindful Eating",
+    "description": "Eat a meal with full presence.",
+    "category": "Mindfulness",
+    "icon": "🧘"
+  },
+  {
+    "id": "workout",
+    "name": "Workout",
+    "description": "Complete a workout session.",
+    "category": "Fitness",
+    "icon": "🏋️"
+  },
+  {
+    "id": "stretching",
+    "name": "Stretching",
+    "description": "Do a stretching routine.",
+    "category": "Fitness",
+    "icon": "🏋️"
+  },
+  {
+    "id": "steps-goal",
+    "name": "Steps Goal",
+    "description": "Achieve your daily steps goal.",
+    "category": "Fitness",
+    "icon": "🏋️"
+  },
+  {
+    "id": "yoga",
+    "name": "Yoga",
+    "description": "Practice a yoga session.",
+    "category": "Fitness",
+    "icon": "🏋️"
+  },
+  {
+    "id": "hiit-session",
+    "name": "HIIT Session",
+    "description": "High intensity interval training.",
+    "category": "Fitness",
+    "icon": "🏋️"
+  },
+  {
+    "id": "walk-after-meal",
+    "name": "Walk After Meal",
+    "description": "Take a walk after meals.",
+    "category": "Fitness",
+    "icon": "🏋️"
+  },
+  {
+    "id": "core-workout",
+    "name": "Core Workout",
+    "description": "Train your core muscles.",
+    "category": "Fitness",
+    "icon": "🏋️"
+  }
+]
