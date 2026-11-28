@@ -1,0 +1,189 @@
+% LaTeX Beamer Presentation for Personal Productivity Analyzer
+% Users: Mahima Parekh & Aagam Sheth
+% Includes: Detailed slides + diagrams + Django & Next.js code sections
+
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{amsmath}
+
+\title{Personal Productivity Analyzer}
+\author{Mahima Parekh (AU2544003) \\ Aagam Sheth (AU2544006)}
+\date{CSE601: Computational Thinking}
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Problem Statement}
+		Students struggle with discipline and consistency due to distractions and reduced attention spans.\\[6pt]
+		Existing habit trackers only log actions and lack logic-based evaluation.\\[6pt]
+		\textbf{Need:}
+		\begin{itemize}
+			\item Analyze outcomes of actions
+			\item Motivate users to meet productivity targets
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Literature Review}
+		\begin{itemize}
+			\item Computational Thinking (CT) enables decomposition + abstraction.
+			\item Many apps track habits but do not evaluate logic-based outcomes.
+			\item 2022 Habit Tracking App Market $\approx$ \$9M.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	
+	
+	%--------------------------------------------------
+	\begin{frame}{Research Gap}
+		\begin{itemize}
+			\item Most research focuses on health habits.
+			\item Productivity and study routines are less explored.
+			\item This project applies \textbf{CT} to analyze daily discipline.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Methodology: CT Pillars}
+		\begin{itemize}
+			\item \textbf{Decomposition}: Break activities into trackable components.
+			\item \textbf{Abstraction}: Represent activities as propositions.
+			\item \textbf{Algorithm Design}: Truth tables, logs, consistency checks.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{System Architecture Diagram}
+		\centering
+		\begin{tikzpicture}[node distance=2cm, auto]
+			\node (user) [rectangle, draw] {User Inputs Activities};
+			\node (rules) [rectangle, draw, below of=user] {Rule Builder (Logic)};
+			\node (truth) [rectangle, draw, below of=rules] {Truth Table Generator};
+			\node (log) [rectangle, draw, below of=truth] {Daily Log Module};
+			\node (eval) [rectangle, draw, below of=log] {Rule Evaluation Engine};
+			
+			\draw[->] (user) -- (rules);
+			\draw[->] (rules) -- (truth);
+			\draw[->] (truth) -- (log);
+			\draw[->] (log) -- (eval);
+		\end{tikzpicture}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Logic Flow}
+		\begin{figure}[h]
+			\centering
+			\begin{tikzpicture}[node distance=2cm]
+				\node (a) [rectangle, draw] {User Rules};
+				\node (b) [rectangle, draw, right of=a, xshift=3cm] {Truth Table};
+				\node (c) [rectangle, draw, below of=b] {Daily Activity Log};
+				\node (d) [rectangle, draw, left of=c, xshift=-3cm] {Evaluate Consistency};
+				
+				\draw[->] (a) -- (b);
+				\draw[->] (c) -- (d);
+				\draw[->] (b) -- (d);
+			\end{tikzpicture}
+		\end{figure}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Implementation}
+		Prototype implemented in Python. Supports:
+		\begin{itemize}
+			\item Activity capture + variable assignment
+			\item Rule parsing + truth table generation
+			\item Daily logging
+			\item Consistency evaluation
+		\end{itemize}
+	\end{frame}
+	
+	%================ DJANGO BACKEND =====================
+	\begin{frame}[fragile]{Django Backend: Activity Model}
+		\begin{lstlisting}[language=Python]
+			# models.py
+			class Activity(models.Model):
+			name = models.CharField(max_length=100)
+			variable = models.CharField(max_length=10)
+			
+			class Rule(models.Model):
+			expression = models.TextField()
+			user = models.ForeignKey(User, on_delete=models.CASCADE)
+		\end{lstlisting}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}[fragile]{Django Backend: Rule Evaluation API}
+		\begin{lstlisting}[language=Python]
+			# views.py
+			class EvaluateRule(APIView):
+			def post(self, request):
+			rule = request.data['rule']
+			values = request.data['values']
+			result = eval(rule, {}, values)
+			return Response({'result': result})
+		\end{lstlisting}
+	\end{frame}
+	
+	%================ NEXT.JS FRONTEND ====================
+	\begin{frame}[fragile]{Next.js: Activity Input UI}
+		\begin{lstlisting}
+			// ActivityForm.jsx
+			export default function ActivityForm() {
+				const [name, setName] = useState('');
+				const submit = async () => {
+					await fetch('/api/activity', {
+						method: 'POST',
+						body: JSON.stringify({ name }),
+					});
+				};
+				return (<input onChange={e=>setName(e.target.value)} />);
+			}
+		\end{lstlisting}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}[fragile]{Next.js: Weekly Timetable View}
+		\begin{lstlisting}
+			// weekView.js
+			export default function WeekView({ data }) {
+				return (
+				<div className="grid grid-cols-7">
+				{data.map(day => (
+					<div key={day.name}>
+					<h3>{day.name}</h3>
+					{day.activities.map(a => (
+						<div>{a.time} - {a.label}</div>
+						))}
+					</div>
+					))}
+				</div>
+				);
+			}
+		\end{lstlisting}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Final Deliverables}
+		\begin{itemize}
+			\item Python implementation (logic engine)
+			\item Django REST backend
+			\item Next.js frontend
+			\item CT mapping + diagrams
+			\item Weekly planner generation
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Thank You}
+		Questions?
+	\end{frame}
+	
+\end{document}
