@@ -1,0 +1,15 @@
+Personal Productivity Analyzer
+
+
+Problem Statement:
+With increasing distractions and degradation in attention span, students cannot remain disciplined and consistent with their habits. Though many habit trackers exist, they simply log activities but fail to link them to logical conditions or outcomes. Therefore, students need a habit tracker that analyses the outcomes of their actions and keeps them motivated to reach productivity targets.
+
+
+
+Abstract
+This project implements a Personal Productivity Analyser that applies First-Order Logic (FOL) and Logical Propositions to quotidian activities. Students enter activities (for example, studying, sleeping, exercising) defined as propositions by the system. Based on these activities, students define their own rules of productivity (such as "if I study and exercise, then I can watch TV"), modelled as propositional statements. Truth tables are constructed to evaluate these statements, and a Python program enables students to log daily activities, using booleans, to indicate their completion. The system then evaluates the logical expressions and provides feedback on whether productivity levels are satisfied or contradictions are detected using computational thinking and logical reasoning. Visualisations are presented to show the consistency of each activity maintained to aid students in analysing the outcomes of their actions. This project demonstrates how computational logic can be applied to promote better time management and self-discipline and motivate students to be more responsible for their actions.
+
+Deliverables
+1. Logic flow through graphs
+2. CT Mapping
+3. Python Program for demonstration
