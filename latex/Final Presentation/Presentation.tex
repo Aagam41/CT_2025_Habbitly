@@ -4,13 +4,41 @@
 
 \documentclass{beamer}
 \usetheme{Madrid}
+\usepackage{listings}
+\lstset{
+	basicstyle=\ttfamily\scriptsize,
+	breaklines=true,
+	breakatwhitespace=true,
+	columns=flexible,
+	keepspaces=true,
+	frame=single,
+	numbers=left,
+	numberstyle=\tiny,
+	xleftmargin=1em,
+}
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.3333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.3333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.3333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{navigation symbols}{}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{listings}
 \usepackage{amsmath}
 
-\title{Personal Productivity Analyzer}
-\author{Mahima Parekh (AU2544003) \\ Aagam Sheth (AU2544006)}
+\title[Personal Productivity Analyzer]{Personal Productivity Analyzer}
+\author[Aagam Sheth]{Mahima Parekh (AU2544003) \\ Aagam Sheth (AU2544006)}
 \date{CSE601: Computational Thinking}
 
 \begin{document}
