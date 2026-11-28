@@ -1,0 +1,272 @@
+% LaTeX Beamer Presentation for Personal Productivity Analyzer (ELABORATED)
+% Authors: Mahima Parekh & Aagam Sheth
+% Course: CSE601: Computational Thinking
+
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{adjustbox}
+
+% Listings style
+\lstset{
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	numbers=left,
+	numberstyle=\tiny,
+	xleftmargin=2em,
+}
+
+\title{Personal Productivity Analyzer \\\large Detailed Design \& Implementation}
+\author{Mahima Parekh (AU2544003) \\ Aagam Sheth (AU2544006)}
+\date{CSE601: Computational Thinking}
+
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Outline}
+		\tableofcontents
+	\end{frame}
+	
+	%--------------------------------------------------
+	\section{Motivation \& Problem}
+	\begin{frame}{Problem Statement (Expanded)}
+		Students find it difficult to maintain consistent study/productivity habits due to distractions, poor habit design, and lack of logic-based feedback.\\[6pt]
+		Existing trackers log events but do not evaluate whether a user's set of actions satisfies higher-level productivity rules.
+	\end{frame}
+	
+	%--------------------------------------------------
+	\section{CT Mapping}
+	\begin{frame}{Computational Thinking Mapping (Overview)}
+		This system applies Computational Thinking (CT) pillars to turn subjective productivity goals into algorithmic checks.\\[6pt]
+		Key pillars used:
+		\begin{itemize}
+			\item Decomposition
+			\item Abstraction
+			\item Algorithm design (truth tables, evaluation)
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Decomposition (CT Mapping)}
+		\textbf{Goal:} Break complex goals into atomic activities and measurable indicators.\\[6pt]
+		\begin{itemize}
+			\item Example goal: "Improve daily study consistency"
+			\item Decompose into activities: \{attend\_lecture, revise\_notes, solve\_problems, review\_flashcards\}
+			\item Record binary daily completion for each activity (1 = done, 0 = not done)
+			\item Assign a variable to each activity: e.g. $a=attend\_lecture$, $r=revise\_notes$
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Abstraction (CT Mapping)}
+		\textbf{Goal:} Represent activities and rules using logical propositions and operators.
+		\begin{itemize}
+			\item Activity variables become Boolean symbols: $A, B, C, ...$
+			\item Rules expressed using logic: e.g. $(A \land B) \rightarrow C$ or $D \Leftrightarrow E$
+			\item Translate rules into truth tables to enumerate required combinations.
+			\item Use these abstractions to compute consistency scores and give interpretable feedback.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\section{Architecture}
+	\begin{frame}{System Architecture (Overview)}
+		\centering
+		\begin{tikzpicture}[node distance=1.5cm, every node/.style={draw, rounded corners, align=center}]
+			\node (ui) {Next.js Frontend\\(React, UI)};
+			\node (api) [below=of ui] {Django REST API\\(DRF, Auth, DB)};
+			\node (logic) [below=of api] {Logic Engine (Python)\\Rule parser, Truth-table gen};
+			\node (db) [right=of api, xshift=3cm] {Database\\(Postgres / MongoDB)};
+			
+			\draw[->] (ui) -- (api) node[midway, right] {REST / GraphQL};
+			\draw[->] (api) -- (logic) node[midway, right] {Invoke evaluation};
+			\draw[->] (api) -- (db) node[midway, above] {store/retrieve};
+			\draw[->] (logic) -- (db) node[midway, right] {read rules / logs};
+		\end{tikzpicture}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Detailed Flowchart: Data \& Control Flow}
+		\centering
+		\begin{tikzpicture}[node distance=10mm, >=stealth, every node/.style={draw, rounded corners, align=center}]
+			% nodes
+			\node (u) {User (Next.js)};
+			\node (f) [below=of u] {Activity Form / Rule Builder};
+			\node (s) [below=of f] {Submit to API};
+			\node (a) [below=of s, xshift=-3cm] {Django API\\(Auth, Endpoints)};
+			\node (p) [below=of s, xshift=3cm] {Scheduler / Cron\\(Weekly planner)};
+			\node (l) [below=of a] {Logic Engine\\(Parse rule, gen truth table)};
+			\node (d) [right=of l, xshift=2cm] {DB (Rules, Logs)};
+			\node (r) [below=of l] {Evaluation Result\\(score, feedback)};
+			\node (n) [below=of r] {Notification / UI Update};
+			
+			% arrows
+			\draw[->] (u) -- (f);
+			\draw[->] (f) -- (s);
+			\draw[->] (s) -- (a);
+			\draw[->] (a) -- (l);
+			\draw[->] (l) -- (d) node[midway, above] {read/write};
+			\draw[->] (d) -- (l) node[midway, below] {rules / logs};
+			\draw[->] (l) -- (r);
+			\draw[->] (r) -- (n);
+			\draw[->] (p) -- (a) node[midway, left] {generate weekly JSON};
+			\draw[->] (a) -- (u) node[midway, left] {responses / webhooks};
+		\end{tikzpicture}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\section{Implementation Details}
+	\begin{frame}{Python Logic Engine: Design \& Responsibilities}
+		\begin{itemize}
+			\item Parse user-supplied rule expressions into an abstract syntax tree (AST).
+			\item Generate truth tables for the variables referenced in a rule.
+			\item Compare daily logs (bit vectors) against truth-table rows to compute consistency.
+			\item Produce human-readable feedback: which sub-goals failed and why.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}[fragile]{Django Backend: Models and API (Expanded)}
+		\begin{lstlisting}[language=Python]
+			# models.py
+			class Activity(models.Model):
+			user = models.ForeignKey(User, on_delete=models.CASCADE)
+			name = models.CharField(max_length=120)
+			variable = models.CharField(max_length=16)  # e.g. 'A', 'B'
+			
+			class Rule(models.Model):
+			user = models.ForeignKey(User, on_delete=models.CASCADE)
+			name = models.CharField(max_length=120)
+			expression = models.TextField()  # e.g. "(A and B) -> C"
+			last_evaluated = models.DateTimeField(null=True, blank=True)
+			
+			class DailyLog(models.Model):
+			user = models.ForeignKey(User, on_delete=models.CASCADE)
+			date = models.DateField()
+			values = models.JSONField()  # {"A": 1, "B": 0, ...}
+		\end{lstlisting}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}[fragile]{Django API: Example Evaluation Endpoint}
+		\begin{lstlisting}[language=Python]
+			# views.py (DRF)
+			class EvaluateRule(APIView):
+			permission_classes = [IsAuthenticated]
+			def post(self, request):
+			rule_id = request.data['rule_id']
+			date = request.data.get('date')
+			rule = Rule.objects.get(pk=rule_id, user=request.user)
+			log = DailyLog.objects.get(user=request.user, date=date)
+			engine = LogicEngine(rule.expression)
+			result = engine.evaluate(log.values)
+			return Response({'result': result})
+		\end{lstlisting}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Next.js Frontend: Components and Flow}
+		\begin{itemize}
+			\item React components: ActivityForm, RuleBuilder, WeekView, Dashboard.
+			\item Interacts with Django API over REST; receives weekly JSON for planner.
+			\item Client-side validation of rule syntax (simple) before sending to server.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}[fragile]{Next.js: Example ActivityForm Component}
+		\begin{lstlisting}
+			// components/ActivityForm.jsx
+			export default function ActivityForm(){
+				const [name, setName] = useState('');
+				async function submit(){
+					await fetch('/api/activities',{
+						method:'POST',
+						headers:{'Content-Type':'application/json'},
+						body: JSON.stringify({name})
+					})
+				}
+				return (
+				<div>
+				<input value={name} onChange={e=>setName(e.target.value)} />
+				<button onClick={submit}>Add</button>
+				</div>
+				)
+			}
+		\end{lstlisting}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Explain: How Next.js and Python Work Together}
+		\begin{itemize}
+			\item User uses Next.js UI to create activities and rules.
+			\item Next.js posts to Django endpoints; Django authenticates and persists.
+			\item When evaluation is requested, Django invokes the Python Logic Engine (same repo or internal module) which:
+			\begin{enumerate}
+				\item Parses the rule expression into AST.
+				\item Computes truth-table for variables referenced.
+				\item Reads DailyLog values and matches rows to find satisfaction.
+			\end{enumerate}
+			\item Results (scores + failing conditions) are returned to the frontend for display.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Evaluation Output Example}
+		\begin{itemize}
+			\item Output includes: boolean result, explanation string, confidence/score.
+			\item Example: {"result":false, "score":0.67, "failures":["C failed because (A and B) false"]}
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}[fragile]{Weekly Planner JSON (Example)}
+		\begin{lstlisting}
+			[
+			{"id":"1","activityId":"drink-2l-water","day":"Mon","startTime":"09:00","endTime":"10:00","completed":false},
+			{"id":"2","activityId":"study-algorithms","day":"Mon","startTime":"10:00","endTime":"12:00","completed":false}
+			]
+		\end{lstlisting}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{CT Mapping: Putting it Together}
+		\begin{itemize}
+			\item Decomposition yields atomic boolean signals recorded in logs.
+			\item Abstraction turns those signals into variables used by rule expressions.
+			\item Algorithm (truth-table) evaluates whether rule semantics are met across combinations.
+			\item Final: system computes consistency metrics and personalized feedback.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Testing, Extensibility, and Future Work}
+		\begin{itemize}
+			\item Unit tests for parser, truth-table generator, and API endpoints.
+			\item Add natural-language-to-rule mapping to help non-technical users.
+			\item Mobile client and push notifications for nudges.
+		\end{itemize}
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{References}
+		References and the comparative table are taken from the original project notes and scanned slides.
+	\end{frame}
+	
+	%--------------------------------------------------
+	\begin{frame}{Thank You}
+		Questions?
+	\end{frame}
+	
+\end{document}
